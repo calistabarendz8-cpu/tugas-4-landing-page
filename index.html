@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Callicozp - Landscape Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource@5/fonts/inter/300.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource@5/fonts/inter/400.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource@5/fonts/inter/500.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource@5/fonts/inter/600.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource@5/fonts/inter/700.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#121212',
+                        secondary: '#FFFFFF',
+                        accent: '#FFB800',
+                        dark: '#1E1E1E',
+                        gray: '#B0B0B0',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+            .border-accent-custom {
+                border: 1px solid #FFB800;
+            }
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FFB800;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link.active {
+            color: #FFB800;
+        }
+        .hamburger-line {
+            transition: all 0.3s ease;
+        }
+        .mobile-menu-open .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .mobile-menu-open .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        .mobile-menu-open .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-primary text-secondary font-sans">
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-primary/95 backdrop-blur-sm px-6 py-4 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#home" class="flex items-center gap-2 nav-link-scroll">
+                <div class="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-primary font-bold">C</div>
+                <span class="text-lg font-semibold">Callicozp</span>
+            </a>
+            
+            <!-- Menu Navigasi -->
+            <ul id="nav-menu" class="hidden md:flex space-x-6 text-sm font-medium text-gray">
+                <li><a href="#home" class="nav-link hover:text-accent transition-colors py-1">HOME</a></li>
+                <li><a href="#about" class="nav-link hover:text-accent transition-colors py-1">ABOUT</a></li>
+                <li><a href="#services" class="nav-link hover:text-accent transition-colors py-1">SERVICES</a></li>
+                <li><a href="#projects" class="nav-link hover:text-accent transition-colors py-1">PROJECTS</a></li>
+                <li><a href="#gallery" class="nav-link hover:text-accent transition-colors py-1">GALLERY</a></li>
+                <li><a href="#blog" class="nav-link hover:text-accent transition-colors py-1">BLOG</a></li>
+                <li><a href="#contact" class="nav-link hover:text-accent transition-colors py-1">CONTACT</a></li>
+            </ul>
+            
+            <!-- Tombol Aksi -->
+            <a href="#contact" class="hidden md:inline-block bg-accent text-primary text-sm font-medium py-2 px-4 rounded-sm hover:bg-accent/90 transition-colors">GET QUOTE</a>
+
+            <!-- Mobile Hamburger -->
+            <button id="hamburger-btn" class="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5" aria-label="Toggle menu">
+                <span class="hamburger-line block w-6 h-0.5 bg-secondary"></span>
+                <span class="hamburger-line block w-6 h-0.5 bg-secondary"></span>
+                <span class="hamburger-line block w-6 h-0.5 bg-secondary"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-800 fade-in">
+            <ul class="flex flex-col space-y-3 pt-4 text-sm font-medium text-gray">
+                <li><a href="#home" class="mobile-nav-link block hover:text-accent transition-colors py-1">HOME</a></li>
+                <li><a href="#about" class="mobile-nav-link block hover:text-accent transition-colors py-1">ABOUT</a></li>
+                <li><a href="#services" class="mobile-nav-link block hover:text-accent transition-colors py-1">SERVICES</a></li>
+                <li><a href="#projects" class="mobile-nav-link block hover:text-accent transition-colors py-1">PROJECTS</a></li>
+                <li><a href="#gallery" class="mobile-nav-link block hover:text-accent transition-colors py-1">GALLERY</a></li>
+                <li><a href="#blog" class="mobile-nav-link block hover:text-accent transition-colors py-1">BLOG</a></li>
+                <li><a href="#contact" class="mobile-nav-link block hover:text-accent transition-colors py-1">CONTACT</a></li>
+            </ul>
+            <a href="#contact" class="mobile-nav-link mt-4 inline-block bg-accent text-primary text-sm font-medium py-2 px-4 rounded-sm hover:bg-accent/90 transition-colors">GET QUOTE</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative bg-primary overflow-hidden pt-24">
+        <div class="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-8 items-center">
+            <div class="z-10">
+                <h1 class="text-[clamp(2rem,5vw,3rem)] font-bold mb-4 leading-tight">
+                    Welcome Landscant<br>about Landscape
+                </h1>
+                <p class="text-gray text-sm mb-6 max-w-md text-balance">
+                    Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                </p>
+                <div class="flex gap-4 mb-8 flex-wrap">
+                    <a href="#services" class="bg-accent text-primary text-sm font-medium py-2 px-5 rounded-sm hover:bg-accent/90 transition-colors">
+                        View Service
+                    </a>
+                    <a href="#about" class="border border-secondary text-secondary text-sm font-medium py-2 px-5 rounded-sm hover:bg-secondary hover:text-primary transition-colors">
+                        Read About
+                    </a>
+                </div>
+                <div class="flex flex-wrap gap-6 text-sm">
+                    <div class="flex items-center gap-2">
+                        <i class="fa fa-map-marker text-accent"></i>
+                        <span class="text-gray">123 Garden Street, Green City</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa fa-phone text-accent"></i>
+                        <span class="text-gray">+123 456 7890</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa fa-envelope text-accent"></i>
+                        <span class="text-gray">info@callicozp.com</span>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="https://images.pexels.com/photos/37164459/pexels-photo-37164459.jpeg" alt="Beautiful Garden House" class="w-full h-auto object-cover rounded-sm shadow-lg">
+            </div>
+        </div>
+    </header>
+
+    <!-- Bagian Layanan -->
+    <section id="services" class="py-16 px-6 bg-dark">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold mb-3">Landscaping serving:</h2>
+                <p class="text-gray text-sm max-w-3xl mx-auto text-balance">
+                    Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 scroll-reveal">
+                <!-- Layanan 1 -->
+                <div class="relative rounded-sm overflow-hidden shadow-md group cursor-pointer" onclick="window.location.href='#projects'">
+                    <img src="https://i.pinimg.com/originals/08/2e/7b/082e7b08d8121da8d256326c76624eee.jpg" alt="Garden Design" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+                        <h3 class="font-semibold text-lg">Villa Modern</h3>
+                    </div>
+                </div>
+
+                <!-- Layanan 2 -->
+                <div class="relative rounded-sm overflow-hidden shadow-md group cursor-pointer" onclick="window.location.href='#projects'">
+                    <img src="https://oltdesign.com/wp-content/uploads/2024/02/oltdesign-skyfall-villa-exterior-1-cover-scaled.jpg" alt="Landscape Gardening" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+                        <h3 class="font-semibold text-lg">Villa Modern</h3>
+                    </div>
+                </div>
+
+                <!-- Layanan 3 -->
+                <div class="bg-accent text-primary rounded-sm overflow-hidden shadow-md p-6 cursor-pointer" onclick="window.location.href='#about'">
+                    <h3 class="font-semibold text-lg mb-3">Laerre ynroe/tonikis</h3>
+                    <p class="text-sm mb-4">
+                        Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                    </p>
+                    <img src="https://suaranusantara.com/wp-content/uploads/2025/07/tanaman-hias-daun-1-1024x640.jpg" alt="Potted Plants" class="w-full h-36 object-cover rounded-sm">
+                </div>
+            </div>
+            <div class="flex justify-center mt-8" id="services-dots">
+                <div class="flex gap-2">
+                    <button class="dot-btn w-2 h-2 rounded-full bg-gray hover:bg-accent transition-colors" data-index="0"></button>
+                    <button class="dot-btn w-2 h-2 rounded-full bg-accent hover:bg-accent transition-colors" data-index="1"></button>
+                    <button class="dot-btn w-2 h-2 rounded-full bg-gray hover:bg-accent transition-colors" data-index="2"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Tentang Kami -->
+    <section id="about" class="py-16 px-6 bg-primary">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+            <div class="scroll-reveal">
+                <p class="text-accent text-sm font-medium mb-2">Cace Eltrens</p>
+                <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold mb-4">Will in your ham darction</h2>
+                <p class="text-gray text-sm mb-6 leading-relaxed">
+                    Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                </p>
+                <a href="#services" class="border-accent-custom text-accent text-sm font-medium py-2 px-5 rounded-sm hover:bg-accent hover:text-primary transition-colors inline-block">
+                    Read More
+                </a>
+            </div>
+            <div class="rounded-sm overflow-hidden shadow-md scroll-reveal">
+                <img src="https://images.pexels.com/photos/17612766/pexels-photo-17612766.jpeg" alt="Beautiful Landscape View" class="w-full h-auto object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Projects -->
+    <section id="projects" class="py-16 px-6 bg-dark">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold mb-3">Our Featured Projects</h2>
+                <p class="text-gray text-sm max-w-3xl mx-auto text-balance">
+                    Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 scroll-reveal">
+                <div class="group relative rounded-sm overflow-hidden shadow-md">
+                    <img src="https://images.pexels.com/photos/2776616/pexels-photo-2776616.jpeg" alt="Project 1" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center">
+                        <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-accent text-primary text-sm font-medium py-2 px-5 rounded-sm">View Project</span>
+                    </div>
+                </div>
+                <div class="group relative rounded-sm overflow-hidden shadow-md">
+                    <img src="https://images.pexels.com/photos/158028/bellingrath-gardens-alabama-landscape-sculpture-158028.jpeg" alt="Project 2" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center">
+                        <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-accent text-primary text-sm font-medium py-2 px-5 rounded-sm">View Project</span>
+                    </div>
+                </div>
+                <div class="group relative rounded-sm overflow-hidden shadow-md">
+                    <img src="https://images.pexels.com/photos/1072179/pexels-photo-1072179.jpeg" alt="Project 3" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center">
+                        <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-accent text-primary text-sm font-medium py-2 px-5 rounded-sm">View Project</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Galeri/Koleksi -->
+    <section id="gallery" class="py-16 px-6 bg-primary">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold mb-3">Uorhona you in desiole</h2>
+                <p class="text-gray text-sm max-w-3xl mx-auto text-balance">
+                    Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 scroll-reveal">
+                <!-- Gambar 1 -->
+                <div class="rounded-sm overflow-hidden shadow-md group cursor-pointer">
+                    <img src="https://images.pexels.com/photos/7045711/pexels-photo-7045711.jpeg" alt="Yellow Flowers" class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+
+                <!-- Gambar 2 -->
+                <div class="rounded-sm overflow-hidden shadow-md group cursor-pointer">
+                    <img src="https://images.pexels.com/photos/13656573/pexels-photo-13656573.jpeg" alt="House with Garden" class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+
+                <!-- Konten 3 -->
+                <div class="bg-dark rounded-sm overflow-hidden shadow-md p-6">
+                    <h3 class="font-semibold text-lg mb-3">Trauma aone boses</h3>
+                    <p class="text-gray text-sm mb-4">
+                        Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                    </p>
+                    <img src="https://img.freepik.com/premium-photo/aesthetic-villa-exterior-design_198067-894031.jpg" alt="Sunflower" class="w-full h-32 object-cover rounded-sm">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Blog -->
+    <section id="blog" class="py-16 px-6 bg-dark">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold mb-3">Latest from Blog</h2>
+                <p class="text-gray text-sm max-w-3xl mx-auto text-balance">
+                    Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 scroll-reveal">
+                <div class="bg-primary rounded-sm overflow-hidden shadow-md group cursor-pointer">
+                    <img src="https://images.pexels.com/photos/2776616/pexels-photo-2776616.jpeg" alt="Blog 1" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="p-4">
+                        <span class="text-accent text-xs font-medium">May 15, 2026</span>
+                        <h3 class="font-semibold mt-2 mb-2 group-hover:text-accent transition-colors">How to Design Your Dream Garden</h3>
+                        <p class="text-gray text-xs">Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor.</p>
+                    </div>
+                </div>
+                <div class="bg-primary rounded-sm overflow-hidden shadow-md group cursor-pointer">
+                    <img src="https://images.pexels.com/photos/158028/bellingrath-gardens-alabama-landscape-sculpture-158028.jpeg" alt="Blog 2" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="p-4">
+                        <span class="text-accent text-xs font-medium">May 10, 2026</span>
+                        <h3 class="font-semibold mt-2 mb-2 group-hover:text-accent transition-colors">Seasonal Planting Tips for 2026</h3>
+                        <p class="text-gray text-xs">Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi.</p>
+                    </div>
+                </div>
+                <div class="bg-primary rounded-sm overflow-hidden shadow-md group cursor-pointer">
+                    <img src="https://images.pexels.com/photos/1072179/pexels-photo-1072179.jpeg" alt="Blog 3" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="p-4">
+                        <span class="text-accent text-xs font-medium">May 5, 2026</span>
+                        <h3 class="font-semibold mt-2 mb-2 group-hover:text-accent transition-colors">Modern Landscape Architecture Trends</h3>
+                        <p class="text-gray text-xs">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Kontak -->
+    <section id="contact" class="py-16 px-6 bg-primary">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold mb-3">Get In Touch</h2>
+                <p class="text-gray text-sm max-w-3xl mx-auto text-balance">
+                    Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 scroll-reveal">
+                <!-- Form -->
+                <div class="bg-dark rounded-sm p-6 shadow-md">
+                    <form id="contact-form" onsubmit="handleSubmit(event)">
+                        <div class="mb-4">
+                            <label for="name" class="block text-sm font-medium mb-2">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your name" class="w-full bg-primary border border-gray-700 rounded-sm px-4 py-2 text-sm text-secondary placeholder-gray-500 focus:outline-none focus:border-accent transition-colors" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" class="w-full bg-primary border border-gray-700 rounded-sm px-4 py-2 text-sm text-secondary placeholder-gray-500 focus:outline-none focus:border-accent transition-colors" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="phone" class="block text-sm font-medium mb-2">Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+123 456 7890" class="w-full bg-primary border border-gray-700 rounded-sm px-4 py-2 text-sm text-secondary placeholder-gray-500 focus:outline-none focus:border-accent transition-colors">
+                        </div>
+                        <div class="mb-4">
+                            <label for="service" class="block text-sm font-medium mb-2">Service</label>
+                            <select id="service" name="service" class="w-full bg-primary border border-gray-700 rounded-sm px-4 py-2 text-sm text-secondary focus:outline-none focus:border-accent transition-colors">
+                                <option value="">Select a service</option>
+                                <option value="garden-design">Garden Design</option>
+                                <option value="landscape-construction">Landscape Construction</option>
+                                <option value="lawn-care">Lawn Care</option>
+                                <option value="planting">Planting Services</option>
+                                <option value="irrigation">Irrigation Systems</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-sm font-medium mb-2">Message</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Tell us about your project..." class="w-full bg-primary border border-gray-700 rounded-sm px-4 py-2 text-sm text-secondary placeholder-gray-500 focus:outline-none focus:border-accent transition-colors resize-none" required></textarea>
+                        </div>
+                        <button type="submit" id="submit-btn" class="w-full bg-accent text-primary text-sm font-medium py-2 px-5 rounded-sm hover:bg-accent/90 transition-colors">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                <!-- Info -->
+                <div class="flex flex-col justify-center space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                            <i class="fa fa-map-marker text-accent"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm mb-1">Our Location</h4>
+                            <p class="text-gray text-sm">123 Garden Street, Green City, GC 45678</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                            <i class="fa fa-phone text-accent"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm mb-1">Call Us</h4>
+                            <p class="text-gray text-sm"><a href="tel:+1234567890" class="hover:text-accent transition-colors">+123 456 7890</a></p>
+                            <p class="text-gray text-sm"><a href="tel:+0987654321" class="hover:text-accent transition-colors">+098 765 4321</a></p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                            <i class="fa fa-envelope text-accent"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm mb-1">Email Us</h4>
+                            <p class="text-gray text-sm"><a href="mailto:info@callicozp.com" class="hover:text-accent transition-colors">info@callicozp.com</a></p>
+                            <p class="text-gray text-sm"><a href="mailto:support@callicozp.com" class="hover:text-accent transition-colors">support@callicozp.com</a></p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                            <i class="fa fa-clock-o text-accent"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm mb-1">Working Hours</h4>
+                            <p class="text-gray text-sm">Mon - Fri: 8:00 AM - 6:00 PM</p>
+                            <p class="text-gray text-sm">Sat: 9:00 AM - 3:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark py-10 px-6 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-5 gap-8 mb-8">
+                <!-- Kolom Profil -->
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-primary font-bold">C</div>
+                        <span class="font-semibold">Callicozp</span>
+                    </div>
+                    <ul class="text-gray text-sm space-y-1">
+                        <li><a href="#about" class="hover:text-accent transition-colors">About Us</a></li>
+                        <li><a href="#services" class="hover:text-accent transition-colors">Our Services</a></li>
+                        <li><a href="#projects" class="hover:text-accent transition-colors">Projects</a></li>
+                        <li><a href="#blog" class="hover:text-accent transition-colors">Blog</a></li>
+                        <li><a href="#contact" class="hover:text-accent transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom Layanan -->
+                <div>
+                    <h4 class="font-semibold text-sm mb-3">Services</h4>
+                    <ul class="text-gray text-sm space-y-1">
+                        <li><a href="#services" class="hover:text-accent transition-colors">Garden Design</a></li>
+                        <li><a href="#services" class="hover:text-accent transition-colors">Landscape Construction</a></li>
+                        <li><a href="#services" class="hover:text-accent transition-colors">Lawn Care</a></li>
+                        <li><a href="#services" class="hover:text-accent transition-colors">Planting Services</a></li>
+                        <li><a href="#services" class="hover:text-accent transition-colors">Irrigation Systems</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom Informasi -->
+                <div>
+                    <h4 class="font-semibold text-sm mb-3">Information</h4>
+                    <ul class="text-gray text-sm space-y-1">
+                        <li><a href="#about" class="hover:text-accent transition-colors">Our Team</a></li>
+                        <li><a href="#projects" class="hover:text-accent transition-colors">Testimonials</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors" onclick="showAlert('FAQs'); return false;">FAQs</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors" onclick="showAlert('Terms & Conditions'); return false;">Terms & Conditions</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors" onclick="showAlert('Privacy Policy'); return false;">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom Lainnya -->
+                <div>
+                    <h4 class="font-semibold text-sm mb-3">Resources</h4>
+                    <ul class="text-gray text-sm space-y-1">
+                        <li><a href="#projects" class="hover:text-accent transition-colors">Portfolio</a></li>
+                        <li><a href="#gallery" class="hover:text-accent transition-colors">Gallery</a></li>
+                        <li><a href="#blog" class="hover:text-accent transition-colors">News & Updates</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors" onclick="showAlert('Careers'); return false;">Careers</a></li>
+                        <li><a href="#contact" class="hover:text-accent transition-colors">Partners</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom Kontak -->
+                <div>
+                    <h4 class="font-semibold text-sm mb-3">Contact Us</h4>
+                    <ul class="text-gray text-sm space-y-2 mb-4">
+                        <li class="flex items-center gap-2"><i class="fa fa-map-marker text-accent"></i> 123 Garden Street, Green City</li>
+                        <li class="flex items-center gap-2"><a href="tel:+1234567890" class="hover:text-accent transition-colors"><i class="fa fa-phone text-accent"></i> +123 456 7890</a></li>
+                        <li class="flex items-center gap-2"><a href="mailto:info@callicozp.com" class="hover:text-accent transition-colors"><i class="fa fa-envelope text-accent"></i> info@callicozp.com</a></li>
+                    </ul>
+                    <div class="flex gap-3">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-gray/20 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors text-gray">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-gray/20 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors text-gray">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-gray/20 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors text-gray">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-gray/20 flex items-center justify-center hover:bg-accent hover:text-primary transition-colors text-gray">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 text-center">
+                <p class="text-gray text-xs">&copy; 2026 Callicozp Landscape Service. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-dark border border-accent text-secondary px-6 py-3 rounded-sm shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <span id="toast-message"></span>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        let isMenuOpen = false;
+
+        hamburgerBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            mobileMenu.classList.toggle('hidden');
+            hamburgerBtn.classList.toggle('mobile-menu-open');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                hamburgerBtn.classList.remove('mobile-menu-open');
+                isMenuOpen = false;
+            });
+        });
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id], header[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function updateActiveNav() {
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + sectionId) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+        updateActiveNav();
+
+        // Scroll reveal animation
+        const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        scrollRevealElements.forEach(el => revealObserver.observe(el));
+
+        // Navbar background on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            const submitBtn = document.getElementById('submit-btn');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.textContent = 'Message Sent!';
+                submitBtn.classList.remove('bg-accent');
+                submitBtn.classList.add('bg-green-500');
+                showToast('Thank you! Your message has been sent successfully.');
+                event.target.reset();
+                
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('bg-green-500');
+                    submitBtn.classList.add('bg-accent');
+                }, 3000);
+            }, 1500);
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 4000);
+        }
+
+        // Alert for placeholder links
+        function showAlert(pageName) {
+            showToast(pageName + ' page coming soon!');
+        }
+
+        // Dot indicators interaction
+        document.querySelectorAll('.dot-btn').forEach(dot => {
+            dot.addEventListener('click', () => {
+                document.querySelectorAll('.dot-btn').forEach(d => d.classList.remove('bg-accent'));
+                document.querySelectorAll('.dot-btn').forEach(d => d.classList.add('bg-gray'));
+                dot.classList.remove('bg-gray');
+                dot.classList.add('bg-accent');
+            });
+        });
+    </script>
+</body>
+</html>
+
